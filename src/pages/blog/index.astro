@@ -1,0 +1,29 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Filters from '../../components/Filters.astro';
+import Writing from '../../components/Writing.astro';
+import {published} from '../../lib/posts';
+import {siteConfig} from '../../site.config';
+const posts = await published();
+const end = new Date(posts[0]?.data.pubDate ?? Date.now());
+end.setUTCDate(end.getUTCDate()+6-end.getUTCDay());
+const days = Array.from({length:364},(_,i)=>new Date(end.getTime()-(363-i)*86400000).toISOString().slice(0,10));
+const counts = new Map<string,number>();
+for(const post of posts) {
+  const date = post.data.pubDate.toISOString().slice(0,10);
+  counts.set(date,(counts.get(date) ?? 0)+1);
+}
+---
+<BaseLayout title="Blog" description="Notes on building software for the web and the outdoors.">
+  <header class="intro" id="writing">
+    <h1>Blog</h1>
+    <p>Field notes on browser APIs, small tools and getting software out the door.</p>
+  </header>
+  {siteConfig.reading.showActivity && posts.length>0 && <figure class="activity">
+    <figcaption>Publishing activity · 52 weeks ending {days.at(-1)}</figcaption>
+    <div aria-hidden="true">{days.map(day=><i class:list={{active: counts.has(day), busy:(counts.get(day)??0)>1}} title={day+' · '+(counts.get(day)??0)+' posts'} />)}</div>
+  </figure>}
+  <Filters options={posts.flatMap(p=>p.data.tags)} label="Filter by tag" />
+  <Writing {posts} detailed />
+  {!posts.length && <p>No posts yet.</p>}
+</BaseLayout>

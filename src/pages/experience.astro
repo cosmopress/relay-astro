@@ -1,0 +1,40 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import jobs from '../data/experience.json';
+import {siteConfig} from '../site.config';
+const {resume} = siteConfig;
+---
+<BaseLayout title="Experience" description="Work history, education and certifications.">
+  <div class="narrow">
+    <header class="intro" id="experience">
+      <h1>Experience</h1>
+      <p>Eight years building software for people working with maps, photos and sound.</p>
+      <div class="links">
+        {resume.file && <a download class="button" href={resume.file}>Download résumé ↓</a>}
+        <button id="print" hidden data-enabled={String(resume.showPrintButton)}>Print / Save PDF</button>
+      </div>
+    </header>
+    <p class="print-only">{siteConfig.author} · {siteConfig.email} · {siteConfig.url}</p>
+    <section id="work" class="timeline">
+      <h2>Work</h2>
+      {jobs.map(job=><article>
+        <small>{job.period}</small>
+        <h3>{job.role} · {job.organization}</h3>
+        <p>{job.description}</p>
+      </article>)}
+    </section>
+    <section id="education" class="block">
+      <h2>Education</h2>
+      <p>B.S. in Computer Science, Oregon State University, 2018</p>
+    </section>
+    <section id="certifications" class="block">
+      <h2>Certifications</h2>
+      <p>AWS Certified Developer – Associate, 2025</p>
+    </section>
+  </div>
+</BaseLayout>
+<script>
+  const button = document.querySelector<HTMLButtonElement>('#print')!;
+  button.hidden = button.dataset.enabled !== 'true';
+  button.onclick = ()=>window.print();
+</script>

@@ -1,0 +1,20 @@
+[
+  {
+    "role": "Senior Software Engineer",
+    "organization": "Fieldwork Labs",
+    "period": "2023 — Present",
+    "description": "I lead work on offline maps and field data collection. Our team built a sync queue that lets survey crews finish a shift without a network connection."
+  },
+  {
+    "role": "Frontend Engineer",
+    "organization": "Signal House",
+    "period": "2020 — 2023",
+    "description": "Built an accessible audio player, a waveform editor and the shared component library behind both tools."
+  },
+  {
+    "role": "Software Engineer",
+    "organization": "Frame & Co.",
+    "period": "2018 — 2020",
+    "description": "Developed image processing tools and a searchable archive for independent photographers."
+  }
+]

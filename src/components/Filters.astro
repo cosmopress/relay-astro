@@ -1,0 +1,23 @@
+---
+interface Props { options:string[]; label:string }
+const {options,label} = Astro.props;
+---
+<div class="filters" role="group" aria-label={label} hidden>
+  <button data-value="" aria-pressed="true">All</button>
+  {[...new Set(options.filter(Boolean))].map(item=><button data-value={item} aria-pressed="false">{item}</button>)}
+</div>
+<script>
+  const filters = document.querySelector<HTMLElement>('.filters')!;
+  const buttons = filters.querySelectorAll('button');
+  const items = document.querySelectorAll<HTMLElement>('[data-category],[data-tags]');
+  function select(value: string) {
+    buttons.forEach(b=>b.setAttribute('aria-pressed', String(b.dataset.value === value)));
+    items.forEach(el=>{
+      const options = el.dataset.tags ? JSON.parse(el.dataset.tags) : [el.dataset.category];
+      el.hidden = !!value && !options.includes(value);
+    });
+  }
+  filters.hidden = buttons.length < 2;
+  buttons.forEach(b=>b.onclick=()=>select(b.dataset.value!));
+  window.addEventListener('hashchange',()=>select(''));
+</script>

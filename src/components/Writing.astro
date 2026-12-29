@@ -1,0 +1,16 @@
+---
+import {dateLabel,minutes,postPath,type Post} from '../lib/posts';
+import {siteConfig} from '../site.config';
+interface Props { posts: Post[]; detailed?: boolean }
+const {posts,detailed} = Astro.props;
+---
+<div class="entries">
+  {posts.map(post=><a class="entry" href={postPath(post)} data-tags={JSON.stringify(post.data.tags)}>
+    <time datetime={post.data.pubDate.toISOString()}>{dateLabel(post)}</time>
+    <div><strong>{post.data.title}</strong>
+      {detailed && <p>{post.data.description}</p>}
+      {detailed && <div class="tags">{post.data.tags.map(tag=><span>{tag}</span>)}</div>}
+    </div>
+    {siteConfig.reading.showReadingTime && <small>{minutes(post)} min read</small>}
+  </a>)}
+</div>

@@ -1,0 +1,50 @@
+[
+  {
+    "title": "Soundline",
+    "description": "A multitrack audio editor that runs entirely in your browser.",
+    "stack": "TypeScript, Web Audio, React",
+    "category": "Web app",
+    "featured": true,
+    "image": "/images/soundline.svg",
+    "imageAlt": "A timeline of three audio clips with a shared playhead",
+    "notes": "The trickiest part was keeping three tracks in sync while dragging a clip. Scheduling playback on the audio clock let the interface drop a frame without missing a beat.",
+    "github": "",
+    "demo": ""
+  },
+  {
+    "title": "Trailbase",
+    "description": "An offline trail planner for weekends beyond cell service.",
+    "stack": "Swift, MapKit, SQLite",
+    "category": "Mobile",
+    "featured": true,
+    "image": "/images/trailbase.svg",
+    "imageAlt": "A route traced across a topographic map",
+    "notes": "An early version cached the route itself but forgot the walk back to the car. Now each download includes a buffer around the trail and the connecting roads.",
+    "github": "",
+    "demo": ""
+  },
+  {
+    "title": "Postmark CLI",
+    "description": "A local tool for checking links in Markdown before a release.",
+    "stack": "Go, Markdown",
+    "category": "Developer tool",
+    "featured": false,
+    "image": "",
+    "imageAlt": "",
+    "notes": "The checker indexes headings in a single pass and reports the source line for every unresolved link. A fixture directory captures the odd cases, including headings with accents.",
+    "github": "",
+    "demo": ""
+  },
+  {
+    "title": "Light Table",
+    "description": "A keyboard-first contact sheet for sorting a roll of film.",
+    "stack": "Svelte, IndexedDB",
+    "category": "Web app",
+    "featured": false,
+    "image": "",
+    "imageAlt": "",
+    "notes": "A folder of high-resolution scans used to freeze the grid. Generating thumbnail previews in a worker keeps the keyboard controls responsive while the rest of the roll loads.",
+    "github": "",
+    "demo": ""
+  }
+]

@@ -1,0 +1,14 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Projects from '../components/Projects.astro';
+import Filters from '../components/Filters.astro';
+import projects from '../data/projects.json';
+---
+<BaseLayout title="Projects" description="Personal software projects, prototypes and notes from building them.">
+  <header class="intro" id="projects">
+    <h1>Projects</h1>
+    <p>A few things I’ve built for my own desk, studio and backpack.</p>
+  </header>
+  <Filters options={projects.map(p=>p.category)} label="Filter by project category" />
+  <Projects />
+</BaseLayout>

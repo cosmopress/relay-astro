@@ -1,0 +1,57 @@
+---
+import {headerLinks,footerLinks} from '../navigation';
+import {postPath,published} from '../lib/posts';
+import projects from '../data/projects.json';
+const links = [...headerLinks,...footerLinks,
+  ...projects.map((p,i)=>({text:p.title,href:'/projects/#project-'+i})),
+  ...(await published()).map(p=>({text:p.data.title,href:postPath(p)}))];
+---
+<button hidden class="search" aria-label="Search pages and posts" aria-haspopup="dialog" aria-keyshortcuts="Control+k Meta+k">
+  <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>⌘ K</span>
+</button>
+<dialog aria-label="Search the site">
+  <form method="dialog"><input type="search" autofocus placeholder="Find a page, project or post…" aria-label="Search" /><button>Esc</button></form>
+  <nav aria-label="Search results">{links.map(link=><a href={link.href}>{link.text}</a>)}</nav>
+  <p hidden>No matches</p>
+</dialog>
+<script>
+  const open = document.querySelector<HTMLButtonElement>('.search');
+  if (open) {
+    const modal = document.querySelector('dialog')!;
+    const input = modal.querySelector('input')!;
+    const results = Array.from(modal.querySelectorAll('a'));
+    function filter() {
+      for (const a of results) a.hidden = !a.textContent.toLowerCase().includes(input.value.trim().toLowerCase());
+      modal.querySelector('p')!.hidden = results.some(a=>!a.hidden);
+    }
+    function show() {
+      input.value = '';
+      filter();
+      modal.showModal();
+      input.focus();
+    }
+    if (!/Mac|iPhone|iPad/.test(navigator.userAgent)) open.querySelector('span')!.textContent = 'Ctrl K';
+    open.hidden = false;
+    open.onclick = show;
+    input.oninput = filter;
+    document.addEventListener('keydown', e=>{
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase()==='k') {
+        e.preventDefault();
+        if (modal.open) modal.close(); else show();
+      }
+    });
+    modal.onkeydown = e=>{
+      const items = results.filter(a=>!a.hidden);
+      if (e.key==='Enter' && e.target===input) {
+        e.preventDefault();
+        items[0]?.click();
+      }
+      if (['ArrowUp','ArrowDown'].includes(e.key)) {
+        e.preventDefault();
+        const next = items.indexOf(document.activeElement as HTMLAnchorElement) + (e.key==='ArrowUp' ? -1 : 1);
+        (items[next] ?? input).focus();
+      }
+    };
+    results.forEach(a=>a.onclick=()=>modal.close());
+  }
+</script>

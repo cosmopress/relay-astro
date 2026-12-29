@@ -1,0 +1,22 @@
+---
+import projects from '../data/projects.json';
+interface Props { selected?: boolean }
+const {selected=false} = Astro.props;
+---
+<div class="cards">
+  {projects.map((p,i)=> (!selected || p.featured) && (
+    <article class="card" id={'project-'+i} data-category={p.category}>
+      {p.image && <img src={p.image} alt={p.imageAlt} width="800" height="380" loading={selected ? 'eager' : 'lazy'} />}
+      <div>
+        <h3>{selected ? <a href={'/projects/#project-'+i}>{p.title} <span aria-hidden="true">↗</span></a> : p.title}</h3>
+        <p>{p.description}</p>
+        <div class="tags">{p.stack.split(',').map(s=>s.trim()).filter(Boolean).map(s=><span>{s}</span>)}</div>
+        {!selected && p.notes && <details><summary>Build notes</summary><p>{p.notes}</p></details>}
+        {!selected && (p.github || p.demo) && <div class="links">
+          {p.github && <a href={p.github}>GitHub ↗</a>}
+          {p.demo && <a href={p.demo}>Live demo ↗</a>}
+        </div>}
+      </div>
+    </article>
+  ))}
+</div>

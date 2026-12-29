@@ -1,0 +1,26 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Contact from '../components/Contact.astro';
+---
+<BaseLayout title="About" description="How I got into software and what I do away from the keyboard.">
+  <div class="narrow">
+    <header class="intro" id="about">
+      <h1>About me</h1>
+      <p>I’m Elliot Park, a software engineer living in Portland, Oregon.</p>
+    </header>
+    <section class="prose" id="story">
+      <h2>From the mixing desk</h2>
+      <p>My first piece of software was a timer for the student radio station. We needed to know exactly how much of a track would fit before the hourly news. The first version was wrong by three seconds. We found out on air.</p>
+      <p>These days I work on mapping tools for people who spend most of their time outside. I still keep a notebook of little annoyances that might be worth a weekend project.</p>
+      <h2>How I work</h2>
+      <p>Most days I write TypeScript, Go and SQL. I enjoy working close to the browser, especially on accessibility, performance and offline storage.</p>
+      <h2>Away from the keyboard</h2>
+      <p>You’ll usually find me on a trail in the Gorge with a film camera, or digging through a record bin on the east side.</p>
+    </section>
+    <section id="contact" class="block">
+      <h2>Say hello</h2>
+      <p>Working on something in maps or audio? I’d love to hear about it.</p>
+      <Contact />
+    </section>
+  </div>
+</BaseLayout>
